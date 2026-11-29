@@ -13,19 +13,19 @@ export const router = createBrowserRouter([
       },
       {
         path: "movies",
-        lazy: () => import("@/pages/MoviesCatalogPage"),
+        lazy: () => import("@/pages/catalog"),
       },
       {
         path: "movies/:movieId",
-        lazy: () => import("@/pages/MovieDetailsPage"),
+        lazy: () => import("@/pages/movie-details"),
       },
       {
         path: "collections",
-        lazy: () => import("@/pages/CollectionsPage"),
+        lazy: () => import("@/pages/collections"),
       },
       {
         path: "watchlist",
-        lazy: () => import("@/pages/WatchlistPage"),
+        lazy: () => import("@/pages/watchlist"),
       },
       {
         path: "*",

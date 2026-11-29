@@ -38,7 +38,9 @@ export const useMovieFilterParams = (): UseMovieFilterParamsReturn => {
 
     const parsedPage = Number(searchParams.get("page"));
     const page =
-      Number.isInteger(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
+      Number.isInteger(parsedPage) && parsedPage >= 1
+        ? Math.min(parsedPage, 500)
+        : 1;
     return { query, genreId, sortBy, page };
   }, [searchParams]);
 
@@ -89,8 +91,9 @@ export const useMovieFilterParams = (): UseMovieFilterParamsReturn => {
     (page: number) => {
       setSearchParams((prev) => {
         const next = new URLSearchParams(prev);
-        if (page > 1) {
-          next.set("page", page.toString());
+        const safePage = Math.min(Math.max(Math.trunc(page), 1), 500);
+        if (safePage > 1) {
+          next.set("page", safePage.toString());
         } else next.delete("page");
         return next;
       });
@@ -109,6 +112,6 @@ export const useMovieFilterParams = (): UseMovieFilterParamsReturn => {
     setGenreId,
     setSortBy,
     setPage,
-    resetFilters
-  }
+    resetFilters,
+  };
 };
