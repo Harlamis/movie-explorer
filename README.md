@@ -1,75 +1,69 @@
-# React + TypeScript + Vite
+# Movie Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Movie Explorer is a responsive single-page app for discovering movies with TMDB. Search and filter the catalog, inspect movie details, and maintain a personal watchlist, ratings, and collections.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Search, genre filtering, sorting, and paginated movie discovery.
+- TMDB movie detail pages with genres, release date, runtime, overview, and rating.
+- Persistent watchlist, personal 1-10 ratings, and user-created collections.
+- Validated forms using React Hook Form and Zod.
+- Persistent light/dark theme.
+- Loading, error, empty, retry, and mutation-pending states.
+- Lazy-loaded routes and accessible controls.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19, TypeScript, Vite, Tailwind CSS, and HeroUI.
+- React Router for routes and catalog query parameters.
+- TanStack Query for TMDB server state.
+- Zustand with persistence for client-owned library and theme state.
+- Axios for HTTP; the movie repository maps TMDB responses to UI models.
 
-## Expanding the ESLint configuration
+## Local setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Requirements: Node.js 22.22 or newer and npm.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Install dependencies:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+   ```sh
+   npm install
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Copy `.env.example` to `.env` and set `VITE_TMDB_API_KEY` to a TMDB API Read Access Token.
+3. Start the development server:
 
+   ```sh
+   npm run dev
+   ```
+
+Useful checks:
+
+```sh
+npm run build
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite client environment variables are included in the browser bundle. Use a restricted TMDB token and do not commit `.env`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Architecture
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The project follows Feature-Sliced Design:
 
-```
+- `app/` configures routing, query client, and the shared application layout.
+- `pages/` composes route-level screens; each main screen is lazy-loaded.
+- `features/` contains user actions such as movie filtering, watchlist toggling, rating, and collection management.
+- `entities/movie/` owns movie models, TMDB DTO mapping, the repository, queries, reusable cards, and persisted movie-library state.
+- `shared/` contains infrastructure shared across slices, including the HTTP client and debounce helper.
+
+TMDB data is server state owned by TanStack Query and accessed through `movieRepository`. Watchlist entries, personal ratings, collections, and theme are client-owned state persisted in local storage by Zustand. Catalog filters and pagination are reflected in URL search parameters so they can be shared and restored.
+
+## Deployment
+
+The app is configured for Vercel SPA routing with `vercel.json`. To deploy:
+
+1. Import this repository into Vercel.
+2. Set `VITE_TMDB_API_URL`, `VITE_TMDB_IMAGE_URL`, and `VITE_TMDB_API_KEY` in the project environment variables.
+3. Use `npm run build` as the build command and `dist` as the output directory.
+
+This checkout has not been deployed from the current environment; a Vercel account/project and its TMDB environment variables are required to produce a live URL.
