@@ -14,6 +14,14 @@ export interface Movie {
   overview: string;
 }
 
+export interface MovieDetails extends Movie {
+  backdropUrl: string;
+  originalTitle: string;
+  releaseDate: string;
+  runtime: number | null;
+  tagline: string;
+}
+
 export interface MoviesPageResult {
   movies: Movie[];
   page: number;

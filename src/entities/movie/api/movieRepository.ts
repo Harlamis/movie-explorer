@@ -1,23 +1,27 @@
 import { tmdbClient, type HttpClient } from "@/shared/api";
 import type {
   Genre,
+  MovieDetails,
   MoviesFilterParams,
   MoviesPageResult,
 } from "../model/types";
 import type {
   TmdbGenresResponseDto,
+  TmdbMovieDetailsDto,
   TmdbMovieDto,
   TmdbPaginatedResponseDto,
 } from "./dto";
 import {
   mapGenreDtoToDomain,
   mapGenresToMap,
+  mapMovieDetailsDtoToDomain,
   mapMoviesPageDtoToDomain,
 } from "./movieMappers";
 
 export interface MovieRepository {
   getGenres: () => Promise<Genre[]>;
   getMovies: (filterParams: MoviesFilterParams) => Promise<MoviesPageResult>;
+  getMovieDetails: (id: number) => Promise<MovieDetails>;
 }
 
 // Here we needed to abstract from httpClient initialization, or just declare httpClient as of AxiosInstance type but that would be implementation details leak
@@ -77,9 +81,14 @@ export const createMovieRepository = (
     }
     return result;
   };
+  const getMovieDetails = async (id: number) => {
+    const { data } = await httpClient.get<TmdbMovieDetailsDto>(`/movie/${id}`);
+    return mapMovieDetailsDtoToDomain(data);
+  };
   return {
     getGenres,
     getMovies,
+    getMovieDetails,
   };
 };
 
