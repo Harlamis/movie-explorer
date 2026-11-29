@@ -30,7 +30,10 @@ Requirements: Node.js 22.22 or newer and npm.
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and set `VITE_TMDB_API_KEY` to a TMDB API Read Access Token.
+2. Copy `.env.example` to `.env` and fill in all three TMDB settings:
+   - `VITE_TMDB_API_URL`: TMDB API base URL, normally `https://api.themoviedb.org/3`.
+   - `VITE_TMDB_IMAGE_URL`: TMDB image base URL, normally `https://image.tmdb.org/t/p`.
+   - `VITE_TMDB_API_KEY`: your TMDB API Read Access Token.
 3. Start the development server:
 
    ```sh
