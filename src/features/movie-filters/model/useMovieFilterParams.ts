@@ -55,7 +55,60 @@ export const useMovieFilterParams = (): UseMovieFilterParamsReturn => {
       });
     },
     [setSearchParams],
-    );
-    
-    const setGenreId = useCallback()
+  );
+
+  const setGenreId = useCallback(
+    (id: number | undefined) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (id) {
+          next.set("genre", id.toString());
+        } else next.delete("genre");
+        next.delete("page");
+        return next;
+      });
+    },
+    [setSearchParams],
+  );
+
+  const setSortBy = useCallback(
+    (sortBy: MovieSortBy) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (sortBy !== "popularity.desc") {
+          next.set("sort", sortBy);
+        } else next.delete("sort");
+        next.delete("page");
+        return next;
+      });
+    },
+    [setSearchParams],
+  );
+
+  const setPage = useCallback(
+    (page: number) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (page > 1) {
+          next.set("page", page.toString());
+        } else next.delete("page");
+        return next;
+      });
+    },
+    [setSearchParams],
+  );
+
+  const resetFilters = useCallback(
+    () => setSearchParams({}),
+    [setSearchParams],
+  );
+
+  return {
+    params,
+    setQuery,
+    setGenreId,
+    setSortBy,
+    setPage,
+    resetFilters
+  }
 };
