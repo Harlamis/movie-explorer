@@ -11,3 +11,4 @@ export type {
 } from "./model/types";
 
 export { MovieCard } from "./ui/MovieCard";
+export { MovieCardSkeleton } from "./ui/MovieCardSkeleton";
