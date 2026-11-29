@@ -20,7 +20,7 @@ const SORT_LABELS: Record<MovieSortBy, string> = {
 export interface MovieFiltersBarProps {
   query?: string;
   genreId?: number;
-  sortBy: MovieSortBy;
+  sortBy?: MovieSortBy;
   onQueryChange: (query: string) => void;
   onGenreChange: (id: number | undefined) => void;
   onSortByChange: (sortBy: MovieSortBy) => void;
@@ -30,7 +30,7 @@ export interface MovieFiltersBarProps {
 export const MovieFiltersBar = ({
   query,
   genreId,
-  sortBy,
+  sortBy = "popularity.desc",
   onQueryChange,
   onGenreChange,
   onSortByChange,
@@ -61,7 +61,7 @@ export const MovieFiltersBar = ({
             <SearchField.ClearButton />
           </SearchField.Group>
         </SearchField>
-      </div>    
+      </div>
       <div className="w-full sm:w-48">
         <Select
           aria-label="Filter by genre"
