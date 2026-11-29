@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Link, NavLink, Outlet } from "react-router";
-import { PageLoader } from "./PageLoader";
+// Vercel won't deploy unless i name page loader with snake-case for some reason
+import { PageLoader } from "./page-loader";
 import { Film } from "lucide-react";
 import { ThemeToggle, useThemeSync } from "@/features/theme-toggle";
 

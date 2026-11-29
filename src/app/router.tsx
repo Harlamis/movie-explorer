@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate } from "react-router";
-import { PageLoader } from "./PageLoader";
+import { PageLoader } from "./page-loader";
 import { AppLayout } from "./AppLayout";
 
 export const router = createBrowserRouter([
