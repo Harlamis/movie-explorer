@@ -65,3 +65,7 @@ The app is configured for Vercel SPA routing with `vercel.json`. To deploy:
 1. Import this repository into Vercel.
 2. Set `VITE_TMDB_API_URL`, `VITE_TMDB_IMAGE_URL`, and `VITE_TMDB_API_KEY` in the project environment variables.
 3. Use `npm run build` as the build command and `dist` as the output directory.
+
+## Live Demo
+
+[https://movie-explorer-ten-jet.vercel.app](https://movie-explorer-ten-jet.vercel.app)
