@@ -48,8 +48,8 @@ export const MovieFiltersBar = ({
   );
   const { data: genres = [], isLoading: isGenresLoading } = useGenresQuery();
   return (
-    <div className="rounded-card border-border-subtle bg-surface flex flex-col gap-3 border p-4 md:flex-row md:items-center">
-      <div className="w-full md:flex-1">
+    <div className="rounded-card border-border-subtle bg-surface grid grid-cols-1 gap-3 border p-3 sm:grid-cols-2 sm:p-4 md:flex md:flex-row md:items-center">
+      <div className="w-full sm:col-span-2 md:col-span-1 md:flex-1">
         <SearchField
           value={searchValue}
           onChange={(value: string) => setSearchValue(value)}
@@ -62,7 +62,7 @@ export const MovieFiltersBar = ({
           </SearchField.Group>
         </SearchField>
       </div>
-      <div className="w-full sm:w-48">
+      <div className="w-full md:w-48">
         <Select
           aria-label="Filter by genre"
           value={genreId ? String(genreId) : "all"}
@@ -93,7 +93,7 @@ export const MovieFiltersBar = ({
           </Select.Popover>
         </Select>
       </div>
-      <div className="w-full sm:w-52">
+      <div className="w-full md:w-52">
         <Select
           aria-label="Sort movies"
           value={sortBy}

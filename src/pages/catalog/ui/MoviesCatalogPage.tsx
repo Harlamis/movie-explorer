@@ -22,7 +22,7 @@ export const MoviesCatalogPage = () => {
   };
 
   return (
-    <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6">
+    <section className="mx-auto flex w-full max-w-7xl flex-col gap-5 py-2 sm:gap-6 sm:px-1 sm:py-6">
       <header className="flex flex-col gap-1">
         <h1 className="tracking-page text-primary text-2xl font-bold sm:text-3xl">
           Movies
@@ -44,7 +44,7 @@ export const MoviesCatalogPage = () => {
         onSortByChange={setSortBy}
       />
       {isLoading ? (
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {Array.from({ length: SKELETON_COUNT }, (_, index) => (
             <MovieCardSkeleton key={index} />
           ))}
@@ -65,7 +65,7 @@ export const MoviesCatalogPage = () => {
         </div>
       ) : (
         <div
-          className={`grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 ${isPlaceholderData ? "pointer-events-none opacity-60 transition-opacity" : ""}`}
+          className={`grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 ${isPlaceholderData ? "pointer-events-none opacity-60 transition-opacity" : ""}`}
         >
           {data.movies.map((movie) => (
             <MovieCard
@@ -79,7 +79,7 @@ export const MoviesCatalogPage = () => {
       {!isLoading && !isError && data && totalPages > 1 && (
         <nav
           aria-label="Pagination"
-          className="flex items-center justify-center gap-4"
+          className="flex flex-wrap items-center justify-center gap-2 sm:gap-4"
         >
           <Button
             variant="secondary"

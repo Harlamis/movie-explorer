@@ -18,18 +18,18 @@ export const MovieCard = ({ movie, actionSlot }: MovieCardProps) => {
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
         />
-        <span className="border-border-subtle bg-header-glass text-rating absolute top-3 left-3 z-10 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold backdrop-blur-md">
+        <span className="border-border-subtle bg-header-glass text-rating absolute top-2 left-2 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-semibold backdrop-blur-md sm:top-3 sm:left-3 sm:px-2.5 sm:text-xs">
           <Star size={12} className="fill-current" />
           {movie.rating.toFixed(1)}
         </span>
         {actionSlot && (
-          <div className="absolute top-3 right-3 z-20 rounded-xl">
+          <div className="absolute top-2 right-2 z-20 rounded-xl sm:top-3 sm:right-3">
             {actionSlot}
           </div>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <h3 className="text-primary group-hover:text-brand line-clamp-2 text-base leading-snug font-semibold transition-colors">
+      <div className="flex flex-1 flex-col gap-1.5 p-2.5 sm:p-4">
+        <h3 className="text-primary group-hover:text-brand line-clamp-2 text-sm leading-snug font-semibold transition-colors sm:text-base">
           <Link
             to={`/movies/${movie.id}`}
             className="after:absolute after:inset-0 after:z-10 focus:outline-none"
@@ -38,7 +38,7 @@ export const MovieCard = ({ movie, actionSlot }: MovieCardProps) => {
           </Link>
         </h3>
         <p className="text-muted text-xs font-medium">{movie.releaseYear}</p>
-        <div className="pt-2 mt-auto flex flex-wrap gap-1.5">
+        <div className="mt-auto hidden flex-wrap gap-1.5 pt-2 sm:flex">
           {movie.genres.slice(0, 3).map((g) => (
             <span
               key={g}

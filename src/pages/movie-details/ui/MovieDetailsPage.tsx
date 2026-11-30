@@ -70,18 +70,18 @@ export const MovieDetailsPage = () => {
         <ArrowLeft size={16} />
         Back to movies
       </Link>
-      <div className="relative min-h-64 overflow-hidden rounded-2xl sm:min-h-96">
+      <div className="relative min-h-72 overflow-hidden rounded-2xl sm:min-h-96">
         <img
           src={movie.backdropUrl}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/35 to-transparent" />
-        <div className="relative flex min-h-64 flex-col justify-end gap-3 p-6 sm:min-h-96 sm:p-10">
+        <div className="relative flex min-h-72 flex-col justify-end gap-3 p-5 sm:min-h-96 sm:p-10">
           {movie.tagline && (
             <p className="text-sm text-white/80 italic">{movie.tagline}</p>
           )}
-          <h1 className="max-w-3xl text-3xl font-bold text-white sm:text-5xl">
+          <h1 className="max-w-3xl text-2xl font-bold text-white sm:text-5xl">
             {movie.title}
           </h1>
           <div className="flex flex-wrap items-center gap-4 text-sm text-white/85">
@@ -113,7 +113,7 @@ export const MovieDetailsPage = () => {
             >
               Movie information
             </h2>
-            <dl className="text-secondary grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+            <dl className="text-secondary grid grid-cols-[minmax(6rem,auto)_1fr] gap-x-3 gap-y-2 text-sm sm:gap-x-4">
               <dt className="font-semibold">Original title</dt>
               <dd>{movie.originalTitle}</dd>
               <dt className="font-semibold">Release date</dt>
